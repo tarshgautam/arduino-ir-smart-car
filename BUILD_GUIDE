@@ -1,0 +1,36 @@
+================================================================
+  IR REMOTE CONTROLLED CAR (ARDUINO MEGA) — BUILD GUIDE
+================================================================
+
+1. PARTS LIST
+-------------
+- 1x Arduino Mega 2560
+- 1x L293D Motor Driver Shield (AFMotor compatible)
+- 4x DC Gear Motors + 4WD Chassis
+- 1x IR Receiver Module (TSOP1838 / VS1838B) + IR Remote
+- 1x Active Buzzer
+- 1x 5V Laser Module
+- 4x LEDs (2x Headlights, 2x Turn Indicators) + 4x 220 Ohm resistors
+- External 7.4V–9V Battery Pack (for Motor Shield EXT_PWR)
+
+2. WIRING PIN MAP
+-----------------
+  Pin 2   -> IR Receiver DATA (VCC -> 5V, GND -> GND)
+  Pin 24  -> Active Buzzer (+)
+  Pin 26  -> Left Headlight LED (+) via 220 Ohm
+  Pin 28  -> Right Headlight LED (+) via 220 Ohm
+  Pin 30  -> Left Turn Indicator LED (+) via 220 Ohm
+  Pin 32  -> Right Turn Indicator LED (+) via 220 Ohm
+  Pin 34  -> Laser Module Signal (S)
+  M1 / M2 -> Left Front / Left Rear Motors
+  M3 / M4 -> Right Front / Right Rear Motors
+  (Avoid Pins 3, 4, 7, 8, 11, 12 — reserved by Motor Shield)
+
+3. LIBRARIES & UPLOAD
+---------------------
+1. Install "Adafruit Motor Shield library" (AFMotor) and
+   "IRremote" (by shirriff/ArminJo) via Library Manager.
+2. Select Board: Arduino Mega or Mega 2560, choose COM port, Upload.
+3. Open Serial Monitor (9600 baud) to check speed & laser status.
+4. Note: Replace the BTN_* hex/dec codes at the top with your own
+   remote's raw codes if using a different remote.
